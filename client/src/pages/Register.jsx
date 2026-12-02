@@ -42,7 +42,7 @@ export default function Register() {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                 />
-                <label htmlFor="email"></label>
+                <label htmlFor="email">Email</label>
                 <input
                     id="email"
                     type="email"
