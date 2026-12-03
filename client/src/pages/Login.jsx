@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, Navigate } from "react-router";
+import { Link, Navigate,useLocation } from "react-router";
 import { UseAuth } from "../context/useAuth";
 
 export default function Login() {
