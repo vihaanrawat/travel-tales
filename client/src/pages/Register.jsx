@@ -5,7 +5,7 @@ import { UseAuth } from "../context/useAuth";
 export default function Register() {
     const { user, register } = UseAuth()
     const location = useLocation()
-    
+
     const from = location.state?.from?.pathname || "/"
 
     const [name, setName] = useState("")
@@ -14,7 +14,7 @@ export default function Register() {
     const [error, setError] = useState("")
     const [submitting, setSubmitting] = useState(false)
 
-    if (user) return <Navigate to="/" replace />
+    if (user) return <Navigate to={from} replace />
 
     async function handleSubmit(e) {
         e.preventDefault() // prevents browser default form submission
