@@ -7,13 +7,13 @@ export default function Login() {
     const location = useLocation()
 
     const from  = location.state?.from?.pathname || "/"
-    
+
     const [email, setEmail] = useState("")
     const [password, setPassword] = useState("")
     const [error, setError] = useState("");
     const [submitting, setSubmitting] = useState(false)
 
-    if (user) return <Navigate to="/" replace />
+    if (user) return <Navigate to={from} replace />
 
     async function handleSubmit(e) {
         e.preventDefault()
