@@ -1,9 +1,13 @@
 import { useState } from "react";
-import { Link, Navigate } from "react-router"
+import { Link, Navigate,useLocation } from "react-router"
 import { UseAuth } from "../context/useAuth";
 
 export default function Register() {
     const { user, register } = UseAuth()
+    const location = useLocation()
+    
+    const from = location.state?.from?.pathname || "/"
+
     const [name, setName] = useState("")
     const [email, setEmail] = useState("")
     const [password, setPassword] = useState("")
