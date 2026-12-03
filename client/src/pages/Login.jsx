@@ -4,6 +4,10 @@ import { UseAuth } from "../context/useAuth";
 
 export default function Login() {
     const { user, login } = UseAuth()
+    const location = useLocation()
+
+    const from  = location.state?.from?.pathname || "/"
+    
     const [email, setEmail] = useState("")
     const [password, setPassword] = useState("")
     const [error, setError] = useState("");
