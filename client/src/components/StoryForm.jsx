@@ -75,7 +75,9 @@ export default function StoryForm({ initial = {}, submitLabel, onSubmit }) {
 
             {error && <p role="alert">{error}</p>}
 
-            <button type="submit"></button>
+            <button type="submit" disabled={submitting}>
+                {submitting ? "Saving..." : submitLabel}
+            </button>
         </form>
     )
 
