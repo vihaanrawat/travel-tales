@@ -22,7 +22,7 @@ export default function StoryForm({ initial = {}, submitLabel, onSubmit }) {
             return;
         }
 
-        const tags = tagsText
+        const tags = tagsText.split(",").map()
 
 
 
