@@ -72,6 +72,10 @@ export default function StoryForm({ initial = {}, submitLabel, onSubmit }) {
             <label htmlFor="content">Your story</label>
             <textarea id="content" required rows={12} maxLength={20000} value={content}
                 onChange={(e) => setContent(e.target.value)} />
+
+            {error && <p role="alert">{error}</p>}
+
+            <button type="submit"></button>
         </form>
     )
 
