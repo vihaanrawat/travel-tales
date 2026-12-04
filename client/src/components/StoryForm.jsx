@@ -31,12 +31,24 @@ export default function StoryForm({ initial = {}, submitLabel, onSubmit }) {
                 destination,
                 country,
                 content,
-                tags
+                tags,
+                travelStartDate: startDate || null,
+                travelEndDate : endDate || null
             })
         } catch (err) {
+            setError(err.message)
+            setSubmitting(false);
             
         }
 
     }
+
+    return(
+        <form>
+            <label htmlFor="title">Title</label>
+            <input id="title" required maxLength={120} value={title} onChange={(e)=>setTitle(e.target.value)}/>
+            
+        </form>
+    )
 
 }
