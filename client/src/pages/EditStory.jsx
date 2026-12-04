@@ -8,5 +8,6 @@ export default function EditStory(){
     const {id} = useParams()
     const {user} = UseAuth()
     const navigate = useNavigate()
-
+    const [story,setStory] = useState(null)
+    const [error,setError] = useState("")
 }
