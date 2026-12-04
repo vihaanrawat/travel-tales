@@ -26,7 +26,9 @@ export default function StoryForm({ initial = {}, submitLabel, onSubmit }) {
 
         setSubmitting(true)
         try {
-            
+            await onSubmit({
+                title
+            })
         } catch (err) {
             
         }
