@@ -4,5 +4,8 @@ import StoryForm from "../components/StoryForm.jsx"
 
 export default function NewStory(){
     const navigate = useNavigate()
-    
+
+    async function handleSubmit(payload) {
+        
+    }
 }
