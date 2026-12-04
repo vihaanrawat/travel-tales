@@ -4,4 +4,7 @@ const toDateInput = (iso) => (iso ? iso.slice(0,10): "")
 
 export default function StoryForm({initial={} , submitLabel, onSubmit}){
     const [title,setTitle] = useState(initial.title ?? "")
+    const [destination,setDestination] = useState(initial.destination ?? "")
+    const [country, setCountry] = useState(initial.country ?? "");
+    
 }
