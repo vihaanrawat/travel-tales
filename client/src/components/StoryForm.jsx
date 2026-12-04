@@ -9,6 +9,12 @@ export default function StoryForm({ initial = {}, submitLabel, onSubmit }) {
     const [content, setContent] = useState(initial.content ?? "");
     const [startDate, setStartDate] = useState(toDateInput(initial.travelStartDate));
     const [endDate, setEndDate] = useState(toDateInput(initial.travelEndDate));
-    const [tagsText , setTagsText] = useState((initial.tags))
+    const [tagsText , setTagsText] = useState((initial.tags ?? []).join(", "))
+    const [error,setError] = useState("")
+    const [submitting,setSubmitting] = useState(false)
+
+    async function handleSubmit(e) {
+        
+    }
 
 }
