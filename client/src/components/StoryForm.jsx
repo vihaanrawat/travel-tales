@@ -67,6 +67,11 @@ export default function StoryForm({ initial = {}, submitLabel, onSubmit }) {
             <label htmlFor="tags">Tags (comma separated)</label>
             <input id="tags" placeholder="temples, food, solo travel" value={tagsText}
                 onChange={(e) => setTagsText(e.target.value)} />
+
+
+            <label htmlFor="content">Your story</label>
+            <textarea id="content" required rows={12} maxLength={20000} value={content}
+                onChange={(e) => setContent(e.target.value)} />
         </form>
     )
 
