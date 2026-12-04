@@ -30,4 +30,11 @@ export default function EditStory() {
     if(story.author?._id !== user.id){
         return <p>You can only edit your own stories.</p>
     }
+
+    async function handleSubmit(payload) {
+        await api(`/stories/${id}`,{method:"PATCH", body:payload})
+        navigate(`/stories/${id}`)
+    }
+
+    
 }
