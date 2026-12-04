@@ -12,6 +12,7 @@ export default function EditStory(){
     const [error,setError] = useState("")
 
     useEffect(()=>{
-        
+        let ignore = false
+        api
     })
 }
