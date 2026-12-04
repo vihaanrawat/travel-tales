@@ -36,5 +36,10 @@ export default function EditStory() {
         navigate(`/stories/${id}`)
     }
 
-    
+    return(
+        <section>
+            <h1>Edit story</h1>
+            <StoryForm key={story._id} initial={story} submitLabel="Save changes" onSubmit={handleSubmit}/>
+        </section>
+    )
 }
