@@ -1,18 +1,26 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router";
-import {api} from "../api/client.js"
+import { api } from "../api/client.js"
 import { UseAuth } from "../context/useAuth";
 import StoryForm from "../components/StoryForm.jsx";
 
-export default function EditStory(){
-    const {id} = useParams()
-    const {user} = UseAuth()
+export default function EditStory() {
+    const { id } = useParams()
+    const { user } = UseAuth()
     const navigate = useNavigate()
-    const [story,setStory] = useState(null)
-    const [error,setError] = useState("")
+    const [story, setStory] = useState(null)
+    const [error, setError] = useState("")
 
-    useEffect(()=>{
+    useEffect(() => {
         let ignore = false
-        api
-    })
+        api(`/stories/${id}`).then((result) => {
+            if (!ignore) setStory(result)
+        }).catch((err) => {
+            if (!ignore) setError(err.message)
+        })
+
+        return(
+            ignore = true
+        )
+    },[id]);
 }
