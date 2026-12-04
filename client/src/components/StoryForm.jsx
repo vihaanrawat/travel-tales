@@ -63,6 +63,10 @@ export default function StoryForm({ initial = {}, submitLabel, onSubmit }) {
             <label htmlFor="end">Trip end</label>
             <input id="end" type="date" value={endDate}
                 onChange={(e) => setEndDate(e.target.value)} />
+
+            <label htmlFor="tags">Tags (comma separated)</label>
+            <input id="tags" placeholder="temples, food, solo travel" value={tagsText}
+                onChange={(e) => setTagsText(e.target.value)} />
         </form>
     )
 
