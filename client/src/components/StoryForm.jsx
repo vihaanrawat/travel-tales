@@ -24,7 +24,12 @@ export default function StoryForm({ initial = {}, submitLabel, onSubmit }) {
 
         const tags = tagsText.split(",").map((t) => t.trim()).filter(Boolean).slice(0, 10)
 
-        
+        setSubmitting(true)
+        try {
+            
+        } catch (err) {
+            
+        }
 
     }
 
