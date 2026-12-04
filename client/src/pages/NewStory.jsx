@@ -12,4 +12,11 @@ export default function NewStory(){
         })
         navigate(`/stories/${story._id}`)
     }
+
+    return(
+        <section>
+            <h1>Write a story</h1>
+            <StoryForm submitLabel="Publish" onSubmit={handleSubmit} />
+        </section>
+    )
 }
