@@ -21,7 +21,8 @@ export default function StoryForm({ initial = {}, submitLabel, onSubmit }) {
             setError("End date cannot be before start date")
             return;
         }
-        
+
+        const tags = tagsText
 
 
 
