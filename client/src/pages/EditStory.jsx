@@ -10,4 +10,8 @@ export default function EditStory(){
     const navigate = useNavigate()
     const [story,setStory] = useState(null)
     const [error,setError] = useState("")
+
+    useEffect(()=>{
+        
+    })
 }
