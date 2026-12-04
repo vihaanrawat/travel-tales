@@ -33,21 +33,36 @@ export default function StoryForm({ initial = {}, submitLabel, onSubmit }) {
                 content,
                 tags,
                 travelStartDate: startDate || null,
-                travelEndDate : endDate || null
+                travelEndDate: endDate || null
             })
         } catch (err) {
             setError(err.message)
             setSubmitting(false);
-            
+
         }
 
     }
 
-    return(
+    return (
         <form>
             <label htmlFor="title">Title</label>
-            <input id="title" required maxLength={120} value={title} onChange={(e)=>setTitle(e.target.value)}/>
-            
+            <input id="title" required maxLength={120} value={title} onChange={(e) => setTitle(e.target.value)} />
+
+            <label htmlFor="destination">Destination</label>
+            <input id="destination" required maxLength={100} value={destination}
+                onChange={(e) => setDestination(e.target.value)} />
+
+            <label htmlFor="country">Country</label>
+            <input id="country" maxLength={100} value={country}
+                onChange={(e) => setCountry(e.target.value)} />
+
+            <label htmlFor="start">Trip start</label>
+            <input id="start" type="date" value={startDate}
+                onChange={(e) => setStartDate(e.target.value)} />
+
+            <label htmlFor="end">Trip end</label>
+            <input id="end" type="date" value={endDate}
+                onChange={(e) => setEndDate(e.target.value)} />
         </form>
     )
 
