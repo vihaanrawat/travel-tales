@@ -6,6 +6,10 @@ export default function NewStory(){
     const navigate = useNavigate()
 
     async function handleSubmit(payload) {
-        const story = await api("/stories")
+        const story = await api("/stories",{
+            method:"POST",
+            body:payload
+        })
+        navigate(`/stories/${story._id}`)
     }
 }
