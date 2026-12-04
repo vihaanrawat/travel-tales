@@ -14,7 +14,17 @@ export default function StoryForm({ initial = {}, submitLabel, onSubmit }) {
     const [submitting,setSubmitting] = useState(false)
 
     async function handleSubmit(e) {
+        e.preventDefault()
+        setError("")
+
+        if(startDate && endDate && endDate<startDate){
+            setError("End date cannot be before start date")
+            return;
+        }
         
+
+
+
     }
 
 }
