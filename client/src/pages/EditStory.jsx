@@ -23,4 +23,11 @@ export default function EditStory() {
             ignore = true
         )
     },[id]);
+
+    if(error) return <p>{error}</p>
+    if(!story) return <p>Loading...</p>
+
+    if(story.author?._id !== user.id){
+        return <p>You can only edit your own stories.</p>
+    }
 }
