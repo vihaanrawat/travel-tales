@@ -13,11 +13,15 @@ export default function App() {
     return (
         <Routes>
             <Route element={<Layout />}>
-                <Route path="/login" element={<Login/>}/>
-                <Route path="/register" element={<Register/>}/>
+                <Route path="/login" element={<Login />} />
+                <Route path="/register" element={<Register />} />
                 <Route path="/" element={<Home />} />
-                <Route path="/stories/:id" element={<StoryDetail/>}/>
-                <Route path="*" element={<NotFound/>}/>
+                <Route path="/stories/:id" element={<StoryDetail />} />
+                <Route element={<ProtectedRoute />}>
+                    <Route path="/stories/new" element={<StoryDetail />} />
+                    <Route path="/stories/:id/edit" element={<EditStory />} />
+                </Route>
+                <Route path="*" element={<NotFound />} />
             </Route>
         </Routes>
     )
