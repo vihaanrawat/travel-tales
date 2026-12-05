@@ -11,7 +11,7 @@ export default function Layout() {
                     {!loading &&
                         (user ? (
                             <>
-                                <Link to="/stories/new"></Link>
+                                <Link to="/stories/new">Write a Story</Link>
                                 <span>{user.name}</span>
                                 <button onClick={logout}>Log out</button>
                             </>
