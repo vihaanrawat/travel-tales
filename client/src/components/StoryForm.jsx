@@ -44,7 +44,7 @@ export default function StoryForm({ initial = {}, submitLabel, onSubmit }) {
     }
 
     return (
-        <form>
+        <form onSubmit={handleSubmit}>
             <label htmlFor="title">Title</label>
             <input id="title" required maxLength={120} value={title} onChange={(e) => setTitle(e.target.value)} />
 
