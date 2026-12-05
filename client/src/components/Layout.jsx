@@ -11,6 +11,7 @@ export default function Layout() {
                     {!loading &&
                         (user ? (
                             <>
+                                <Link to="/stories/new"></Link>
                                 <span>{user.name}</span>
                                 <button onClick={logout}>Log out</button>
                             </>
