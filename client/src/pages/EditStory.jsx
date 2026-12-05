@@ -19,9 +19,9 @@ export default function EditStory() {
             if (!ignore) setError(err.message)
         })
 
-        return(
+        return () =>{
             ignore = true
-        )
+        }
     },[id]);
 
     if(error) return <p>{error}</p>
