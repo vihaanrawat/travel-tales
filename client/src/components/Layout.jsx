@@ -1,9 +1,9 @@
 import { Link, Outlet } from "react-router";
-import { useAuth } from "../context/useAuth.js";
+import { UseAuth } from "../context/useAuth.js";
 import { Button } from "@/components/ui/button";
 
 export default function Layout() {
-  const { user, loading, logout } = useAuth();
+  const { user, loading, logout } = UseAuth();
 
   return (
     <div className="min-h-screen">
