@@ -7,56 +7,60 @@ const storySchema = new mongoose.Schema(
             required: true,
             index: true,
         },
-        title:{
-            type:String,
-            required:[true,"Title is required"],
+        title: {
+            type: String,
+            required: [true, "Title is required"],
             trim: true,
             maxlength: [120, "Title must be 120 characters or fewer"],
         },
-        destination:{
-            type:String,
-            required:[true,"Destination is required"],
-            trim : true,
-            maxlength:[100,"Destination must be 100 characters or fewer"],
+        destination: {
+            type: String,
+            required: [true, "Destination is required"],
+            trim: true,
+            maxlength: [100, "Destination must be 100 characters or fewer"],
         },
-        country:{
-            type:String,
-            trim:true,
-            maxlength:100,
-            default:"",
+        country: {
+            type: String,
+            trim: true,
+            maxlength: 100,
+            default: "",
         },
-        content:{
-            type:String,
-            required:[true,"Story content is required"],
-            maxlength:[20000,"Story is too long"],
+        content: {
+            type: String,
+            required: [true, "Story content is required"],
+            maxlength: [20000, "Story is too long"],
         },
-        travelStartDate:{type:Date},
-        travelEndDate:{
-            type:Date,
-            validate:{
-                validator:function (value){
+        travelStartDate: { type: Date },
+        travelEndDate: {
+            type: Date,
+            validate: {
+                validator: function (value) {
                     return !value || !this.travelStartDate || value >= this.travelStartDate;
                 },
-                message:"End date cannot be before start date"
+                message: "End date cannot be before start date"
             },
         },
-        tags:{
-            type:[{
-                
-                type:String,
-                trim:true,
-                lowercase:true
-            }],
-            default:[]
+        coverImage: {
+            url: { type: String },
+            publicId: { type: String },
         },
-        status:{
-            type:String,
-            enum:["draft","published"],
-            default:"published"
+        tags: {
+            type: [{
+
+                type: String,
+                trim: true,
+                lowercase: true
+            }],
+            default: []
+        },
+        status: {
+            type: String,
+            enum: ["draft", "published"],
+            default: "published"
         },
 
     },
-    {timestamps:true}
+    { timestamps: true }
 )
 
-export default mongoose.model("Story",storySchema)
+export default mongoose.model("Story", storySchema)
