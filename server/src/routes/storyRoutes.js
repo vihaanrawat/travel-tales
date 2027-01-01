@@ -1,6 +1,7 @@
 import { Router } from "express";
 import { createStory, getStories , getStoryById, updateStory ,deleteStory } from "../controllers/storyController.js";
 import { protect } from "../middleware/auth.js";
+import {uploadCover} from "../middleware/upload.js"
 
 const router = Router();
 
