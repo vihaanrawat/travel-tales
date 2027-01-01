@@ -147,18 +147,36 @@ async function findOwnedStory(req, res) {
 
 export async function updateStory(req, res) {
     try {
-        const story = await findOwnedStory(req, res)
+        const story = await findOwnedStory(req, res);
         if (!story) return;
 
         for (const key of UPDATABLE) {
-            if (req.body[key] !== undefined) story[key] = req.body[key];
+            if (req.body[key] === undefined) continue;
+            story[key] = key === "tags" ? parseTags(req.body[key]) : req.body[key];
         }
 
-        if (story.travelStartDate && story.travelEndDate && story.travelEndDate < story.travelStartDate) {
-            return res.status(400).json({ message: "End date cannot be before start date" })
+        if (
+            story.travelStartDate && story.travelEndDate &&
+            story.travelEndDate < story.travelStartDate
+        ) {
+            return res.status(400).json({ message: "End date cannot be before start date" });
         }
-        await story.save()
-        res.json(story)
+
+        await story.validate();
+
+        let oldPublicId;
+        if (req.file) {
+            oldPublicId = story.coverImage?.publicId;
+            story.coverImage = await uploadBuffer(req.file.buffer, "travel-tales/covers");
+        } else if (req.body.removeCover === "true") {
+            oldPublicId = story.coverImage?.publicId;
+            story.set("coverImage", undefined);
+        }
+
+        await story.save();
+        await deleteImage(oldPublicId);
+
+        res.json(story);
     } catch (err) {
         handleError(err, res);
     }
