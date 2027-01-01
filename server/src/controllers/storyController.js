@@ -110,7 +110,7 @@ export async function getStoryById(req, res) {
         const story = await Story.findOne({ _id: id, status: "published" }).populate("author", AUTHOR_FIELDS)
 
         if (!story) {
-            res.status(404).json({ message: "Story not found" })
+            return res.status(404).json({ message: "Story not found" })
         }
         res.json(story)
     } catch (err) {
