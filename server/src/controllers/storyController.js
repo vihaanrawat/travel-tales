@@ -12,8 +12,6 @@ function handleError(err, res) {
     return res.status(500).json({ message: "Server Error" })
 }
 
-import { uploadBuffer, deleteImage } from "../utils/cloudinaryUpload.js";
-
 function parseTags(raw) {
     let list = raw;
     if (typeof raw === "string") {
@@ -35,7 +33,7 @@ export async function createStory(req, res) {
     try {
         const { title, destination, country, content, travelStartDate, travelEndDate, tags, status } = req.body;
 
-        const story = await Story.create({
+        const story = new Story({
             author: req.user._id,
             title,
             destination,
@@ -43,14 +41,20 @@ export async function createStory(req, res) {
             content,
             travelStartDate,
             travelEndDate,
-            tags: Array.isArray(tags) ? tags : [],
+            tags: parseTags(tags),
             status,
-        })
-        res.status(201).json(story)
-    } catch (err) {
-        handleError(err, res)
-    }
+        });
 
+        await story.validate();
+        if (req.file) {
+            story.coverImage = await uploadBuffer(req.file.buffer, "travel-tales/covers");
+        }
+        await story.save();
+
+        res.status(201).json(story);
+    } catch (err) {
+        handleError(err, res);
+    }
 }
 
 const SORTS = {
