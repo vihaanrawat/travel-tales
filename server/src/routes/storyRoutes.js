@@ -7,8 +7,8 @@ const router = Router();
 
 router.get("/",getStories)
 router.get("/:id",getStoryById)
-router.post("/",protect, createStory)
-router.patch("/:id",protect,updateStory)
+router.post("/",protect,uploadCover, createStory)
+router.patch("/:id",protect,uploadCover,updateStory)
 router.delete("/:id",protect,deleteStory)
 
 export default router
