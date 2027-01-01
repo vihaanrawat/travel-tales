@@ -96,7 +96,7 @@ export async function getStories(req, res) {
         ])
 
         res.json({ stories, page, limit, total, totalPages: Math.ceil(total / limit) })
-    } catch (error) {
+    } catch (err) {
         handleError(err, res);
     }
 }
